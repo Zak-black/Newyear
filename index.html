@@ -59,6 +59,16 @@
     transition: opacity 0.28s ease;
   }
 
+  /* 顶部渐隐遮罩：防止掉落的道具穿过计分文字时糊成一片 */
+  .hud::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(4, 6, 16, 0.62) 0%, rgba(4, 6, 16, 0.28) 62%, rgba(4, 6, 16, 0) 100%);
+    pointer-events: none;
+  }
+
   body[data-mode="menu"] .hud { opacity: 0; }
 
   .hud-left { display: flex; align-items: center; gap: 18px; }
